@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velora - How Stuff Works</title>
+  <style>
+    :root { --bg:#0f1226; --card:#161a36; --accent:#7c5cff; --text:#e8e9f3; --muted:#a3a6c2; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin:0; font-family:system-ui, Arial, sans-serif; color:var(--text);
+      background: radial-gradient(1200px 600px at 10% 10%, #171a33 0%, var(--bg) 60%);
+      line-height:1.6;
+    }
+    header {
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(180%) blur(12px);
+      background:rgba(15,18,38,0.75);
+      border-bottom:1px solid rgba(124,92,255,0.2);
+    }
+    .nav {
+      max-width:1100px; margin:0 auto; padding:14px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo { font-weight:700; font-size:22px; color:var(--text); }
+    .logo span { color:var(--accent); text-shadow:0 0 12px rgba(124,92,255,0.5); }
+    .links { display:flex; gap:18px; }
+    .links a { color:var(--muted); text-decoration:none; font-weight:500; padding:6px 8px; border-radius:6px; }
+    .links a:hover, .links a.active { background:var(--accent); color:white; }
+
+    .hero { max-width:1100px; margin:40px auto; padding:40px 20px; text-align:center; }
+    .hero h1 { font-size:clamp(28px, 6vw, 48px); margin-bottom:12px; }
+    .hero p { color:var(--muted); margin-bottom:20px; }
+    .cta {
+      display:inline-block; padding:12px 18px; border-radius:10px;
+      background:linear-gradient(135deg, var(--accent), #4f38d7);
+      color:white; font-weight:600; box-shadow:0 10px 24px rgba(124,92,255,0.25);
+      text-decoration:none;
+    }
+
+    .section { max-width:1100px; margin:0 auto 60px; padding:0 20px; }
+    .section h2 { font-size:24px; margin-bottom:12px; }
+    .section p { color:var(--muted); }
+
+    .articles-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:20px; margin-top:20px;
+    }
+    article {
+      background:var(--card); border:1px solid rgba(124,92,255,0.25);
+      border-radius:16px; padding:20px; box-shadow:0 10px 24px rgba(0,0,0,0.25);
+      transition:all 0.3s ease;
+    }
+    article h3 { color:var(--accent); margin:0 0 10px; }
+    article p { color:var(--muted); margin:0 0 12px; }
+    article:hover { transform:scale(1.02); box-shadow:0 12px 28px rgba(124,92,255,0.35); }
+
+    details {
+      background:rgba(124,92,255,0.1); border:1px solid rgba(124,92,255,0.35);
+      border-radius:10px; padding:10px 12px; margin-top:10px;
+    }
+    summary {
+      cursor:pointer; font-weight:600; color:white;
+      background:linear-gradient(135deg, var(--accent), #4f38d7);
+      padding:8px 12px; border-radius:8px; list-style:none;
+    }
+    summary::-webkit-details-marker { display:none; }
+
+    footer {
+      border-top:1px solid rgba(124,92,255,0.2);
+      color:var(--muted); padding:20px; text-align:center;
+    }
+
+    #bottom-message {
+      display:none;
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      background:linear-gradient(135deg, #7c5cff, #4f38d7);
+      color:white;
+      text-align:center;
+      padding:15px;
+      font-weight:600;
+      box-shadow:0 -4px 12px rgba(0,0,0,0.3);
+    }
+
+    #scroll-top-btn {
+      display:none;
+      position:fixed;
+      bottom:60px;
+      right:20px;
+      background:linear-gradient(135deg, #7c5cff, #4f38d7);
+      color:white;
+      border:none;
+      padding:12px 16px;
+      border-radius:50%;
+      font-size:20px;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Velora<span>.</span></div>
+      <nav class="links">
+        <a href="#articles" class="active">Articles</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Welcome to Velora</h1>
+      <p>Your guide to understanding how things work — simple, clear, and practical.</p>
+      <a class="cta" href="#articles">Start Exploring</a>
+    </section>
+
+    <section id="articles" class="section">
+      <h2>How Stuff Works</h2>
+      <p>Explore 50 different topics with clear explanations.</p>
+
+      <div class="articles-grid">
+        <article>
+  <h3>🔧 How to Change a Lightbulb</h3>
+  <p>Safe replacement steps.</p>
+  <details><summary>Read more →</summary>
+    <ol>
+      <li>Turn off power at switch/breaker.</li>
+      <li>Allow bulb to cool.</li>
+      <li>Remove fixture cover if present.</li>
+      <li>Unscrew old bulb gently.</li>
+      <li>Inspect socket for dust/corrosion.</li>
+      <li>Choose correct replacement bulb.</li>
+      <li>Screw in new bulb and test.</li>
+    </ol>
+  </details>
+</article>
+
+<article>
+  <h3>💻 How the Internet Works</h3>
+  <p>Servers, browsers, and connections explained.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Data split into packets.</li>
+      <li>Routers direct packets.</li>
+      <li>IP addresses identify devices.</li>
+      <li>DNS translates domain names.</li>
+      <li>Protocols like TCP/IP ensure delivery.</li>
+      <li>Undersea cables and satellites carry signals.</li>
+      <li>Browsers reassemble packets into pages.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>☕ How Coffee is Made</h3>
+  <p>Bean to cup journey.</p>
+  <details><summary>Read more →</summary>
+    <ol>
+      <li>Planting coffee trees.</li>
+      <li>Harvesting ripe cherries.</li>
+      <li>Processing beans (washed/natural).</li>
+      <li>Drying beans.</li>
+      <li>Milling and sorting.</li>
+      <li>Roasting for flavor.</li>
+      <li>Grinding and brewing.</li>
+    </ol>
+  </details>
+</article>
+
+<article>
+  <h3>🌍 How Earthquakes Happen</h3>
+  <p>Forces beneath crust.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Tectonic plates shift.</li>
+      <li>Stress builds at faults.</li>
+      <li>Sudden rupture releases energy.</li>
+      <li>Seismic waves spread.</li>
+      <li>Ground shaking occurs.</li>
+      <li>Aftershocks follow.</li>
+      <li>Can trigger tsunamis.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🚗 How Cars Start</h3>
+  <p>Ignition process simplified.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Battery powers starter.</li>
+      <li>Starter engages flywheel.</li>
+      <li>Crankshaft turns.</li>
+      <li>Fuel/air mixture enters cylinders.</li>
+      <li>Spark plugs ignite mixture.</li>
+      <li>Combustion pushes pistons.</li>
+      <li>Engine sustains itself.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📱 How Smartphones Work</h3>
+  <p>The tiny computer in your pocket.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Processor executes instructions.</li>
+      <li>RAM stores temporary data.</li>
+      <li>Storage keeps apps/files.</li>
+      <li>Battery powers components.</li>
+      <li>Screen displays interface.</li>
+      <li>Sensors detect touch and motion.</li>
+      <li>Wireless chips connect to networks.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧼 How Soap Cleans</h3>
+  <p>The science of removing dirt and grease.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Soap molecules have hydrophilic and hydrophobic ends.</li>
+      <li>Hydrophobic ends attach to oils and grease.</li>
+      <li>Hydrophilic ends bond with water.</li>
+      <li>Micelles form, trapping dirt inside.</li>
+      <li>Water rinses micelles away.</li>
+      <li>Surface tension is lowered, improving cleaning.</li>
+      <li>Effective against many microbes.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🔋 How Batteries Work</h3>
+  <p>Chemical energy converted into electricity.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Made of anode, cathode, and electrolyte.</li>
+      <li>Chemical reactions release electrons.</li>
+      <li>Electrons flow through external circuit.</li>
+      <li>Ions move through electrolyte to balance charge.</li>
+      <li>Voltage depends on materials used.</li>
+      <li>Rechargeable batteries reverse reactions when charging.</li>
+      <li>Capacity measured in milliamp‑hours (mAh).</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌧️ How Rain Forms</h3>
+  <p>From vapor to droplets falling to Earth.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Water evaporates from oceans, lakes, and plants.</li>
+      <li>Rises into atmosphere as vapor.</li>
+      <li>Condenses around dust particles into droplets.</li>
+      <li>Droplets cluster into clouds.</li>
+      <li>Collisions make droplets larger.</li>
+      <li>Gravity pulls heavy droplets down.</li>
+      <li>Falls as rain, snow, or hail depending on temperature.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧠 How Memory Works</h3>
+  <p>Encoding, storage, and retrieval in the brain.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Sensory memory holds brief impressions.</li>
+      <li>Short‑term memory stores information temporarily.</li>
+      <li>Long‑term memory keeps knowledge for years.</li>
+      <li>Encoding transforms experiences into neural patterns.</li>
+      <li>Storage strengthens synaptic connections.</li>
+      <li>Retrieval recalls stored information when cued.</li>
+      <li>Emotion and repetition improve retention.</li>
+    </ul>
+  </details>
+</article>
+<article>
+  <h3>🍞 How Bread Rises</h3>
+  <p>The role of yeast and gluten.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Yeast consumes sugars in dough.</li>
+      <li>Produces carbon dioxide gas.</li>
+      <li>Gas bubbles expand dough.</li>
+      <li>Gluten network traps bubbles.</li>
+      <li>Dough doubles in size during proofing.</li>
+      <li>Heat in oven expands bubbles further.</li>
+      <li>Structure sets as proteins solidify.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧊 How Refrigerators Work</h3>
+  <p>Cooling food using heat transfer.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Compressor pressurizes refrigerant gas.</li>
+      <li>Gas condenses into liquid in coils.</li>
+      <li>Liquid evaporates inside fridge coils.</li>
+      <li>Evaporation absorbs heat from food.</li>
+      <li>Fans circulate cold air.</li>
+      <li>Thermostat regulates temperature.</li>
+      <li>Cycle repeats continuously.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧯 How Fire Extinguishers Work</h3>
+  <p>Stopping the fire triangle.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Fires need heat, fuel, and oxygen.</li>
+      <li>Extinguishers remove one of these elements.</li>
+      <li>Water cools heat.</li>
+      <li>Foam smothers oxygen.</li>
+      <li>CO₂ displaces oxygen around flames.</li>
+      <li>Powder interrupts chemical reactions.</li>
+      <li>Different types suit different fires.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🪫 How Charging Works</h3>
+  <p>Powering devices safely.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Charger supplies voltage and current.</li>
+      <li>Battery management system controls flow.</li>
+      <li>Cells absorb energy through chemical reactions.</li>
+      <li>Fast charging increases current safely.</li>
+      <li>Overcharge protection prevents damage.</li>
+      <li>Heat sensors monitor temperature.</li>
+      <li>Charging stops when full capacity reached.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🪙 How Credit Cards Work</h3>
+  <p>Payments through authorization and settlement.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Cardholder swipes or taps card.</li>
+      <li>Merchant sends transaction request.</li>
+      <li>Bank authorizes funds availability.</li>
+      <li>Transaction is approved or declined.</li>
+      <li>Clearing process groups transactions.</li>
+      <li>Settlement transfers funds to merchant.</li>
+      <li>Cardholder repays bank later.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🏦 How Banks Work</h3>
+  <p>Managing money through deposits and loans.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Customers deposit money for safekeeping.</li>
+      <li>Banks lend money to borrowers.</li>
+      <li>Interest is charged on loans.</li>
+      <li>Depositors earn interest on savings.</li>
+      <li>Fractional reserve banking multiplies money supply.</li>
+      <li>Central banks regulate monetary policy.</li>
+      <li>Digital banking enables online transactions.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>💡 How LEDs Work</h3>
+  <p>Light from semiconductors.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>LEDs are diodes that emit light.</li>
+      <li>Electrons recombine with holes in semiconductor.</li>
+      <li>Energy released as photons.</li>
+      <li>Color depends on band gap of material.</li>
+      <li>Highly energy‑efficient compared to bulbs.</li>
+      <li>Long lifespan with minimal heat.</li>
+      <li>Used in displays, lighting, and indicators.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📡 How GPS Works</h3>
+  <p>Global positioning through satellites.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Satellites orbit Earth constantly.</li>
+      <li>Each satellite broadcasts time and location.</li>
+      <li>Receiver calculates distance using signals.</li>
+      <li>Triangulation with 4+ satellites gives position.</li>
+      <li>Atomic clocks ensure accuracy.</li>
+      <li>Corrections applied for atmospheric delays.</li>
+      <li>Used in navigation, mapping, and tracking.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📶 How Wi‑Fi Works</h3>
+  <p>Wireless networking technology.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Wi‑Fi uses radio waves to transmit data.</li>
+      <li>Routers broadcast signals to devices.</li>
+      <li>Devices connect via authentication protocols.</li>
+      <li>Data is encrypted for security.</li>
+      <li>Different frequency bands (2.4GHz, 5GHz).</li>
+      <li>Standards like 802.11 define speeds.</li>
+      <li>Enables internet access without cables.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>✉️ How Email Works</h3>
+  <p>Digital communication system.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Sender composes message in client.</li>
+      <li>Message sent via SMTP protocol.</li>
+      <li>Mail servers route to recipient domain.</li>
+      <li>Recipient retrieves via POP or IMAP.</li>
+      <li>Spam filters block unwanted mail.</li>
+      <li>Attachments encoded for transfer.</li>
+      <li>Encryption protects sensitive content.</li>
+    </ul>
+  </details>
+</article>
+<article>
+  <h3>🧵 How Sewing Machines Work</h3>
+  <p>Stitching fabric with precision.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Needle pushes thread through fabric.</li>
+      <li>Bobbin supplies second thread below.</li>
+      <li>Hook catches top thread to form loop.</li>
+      <li>Loop intertwines with bobbin thread.</li>
+      <li>Feed dogs move fabric forward.</li>
+      <li>Motor or pedal powers mechanism.</li>
+      <li>Adjustable tension ensures neat stitches.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🎧 How Headphones Work</h3>
+  <p>Turning electrical signals into sound.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Audio signal flows through wire or Bluetooth.</li>
+      <li>Electromagnet vibrates diaphragm.</li>
+      <li>Diaphragm creates sound waves.</li>
+      <li>Ear cups direct sound into ears.</li>
+      <li>Noise‑canceling uses microphones to reduce outside sound.</li>
+      <li>Different designs: over‑ear, on‑ear, in‑ear.</li>
+      <li>Frequency response affects audio quality.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🖨️ How Printers Work</h3>
+  <p>From digital files to paper output.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Computer sends data to printer.</li>
+      <li>Inkjet sprays tiny droplets onto paper.</li>
+      <li>Laser printers use toner and heat.</li>
+      <li>Paper fed through rollers.</li>
+      <li>Images/text formed line by line.</li>
+      <li>Drivers manage communication.</li>
+      <li>Printers vary in speed and resolution.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🕰️ How Clocks Keep Time</h3>
+  <p>Measuring seconds, minutes, and hours.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Mechanical clocks use gears and pendulums.</li>
+      <li>Quartz clocks vibrate crystals at fixed frequency.</li>
+      <li>Digital clocks count electronic pulses.</li>
+      <li>Atomic clocks use cesium atoms.</li>
+      <li>Displays show time in analog or digital form.</li>
+      <li>Synchronization ensures accuracy.</li>
+      <li>Used worldwide for schedules and science.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🪵 How Paper is Made</h3>
+  <p>From trees to sheets.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Logs stripped of bark.</li>
+      <li>Wood chipped into small pieces.</li>
+      <li>Pulp created by chemical or mechanical process.</li>
+      <li>Pulp washed and bleached.</li>
+      <li>Pressed into thin sheets.</li>
+      <li>Dried and rolled into large reels.</li>
+      <li>Cut into usable sizes.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧪 How Chemistry Works</h3>
+  <p>Interactions of matter and energy.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Atoms combine into molecules.</li>
+      <li>Chemical bonds hold atoms together.</li>
+      <li>Reactions rearrange bonds.</li>
+      <li>Energy released or absorbed.</li>
+      <li>States of matter change with conditions.</li>
+      <li>Periodic table organizes elements.</li>
+      <li>Chemistry underlies biology, physics, and engineering.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧬 How DNA Works</h3>
+  <p>The blueprint of life.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>DNA made of nucleotides (A, T, C, G).</li>
+      <li>Double helix structure stores information.</li>
+      <li>Genes code for proteins.</li>
+      <li>Replication copies DNA during cell division.</li>
+      <li>Mutations alter sequences.</li>
+      <li>Transcription creates RNA.</li>
+      <li>Translation builds proteins from RNA.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧪 How Vaccines Work</h3>
+  <p>Training the immune system to fight disease.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Vaccines introduce harmless antigens.</li>
+      <li>Immune system produces antibodies.</li>
+      <li>Memory cells store the response.</li>
+      <li>Future infections fought faster.</li>
+      <li>Boosters strengthen immunity.</li>
+      <li>Herd immunity protects communities.</li>
+      <li>Different types: mRNA, viral vector, protein subunit.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌞 How Solar Panels Work</h3>
+  <p>Converting sunlight into electricity.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Photons hit solar cells.</li>
+      <li>Electrons are knocked loose.</li>
+      <li>Flow creates electric current.</li>
+      <li>Inverter converts DC to AC.</li>
+      <li>Power feeds into grid or battery.</li>
+      <li>Efficiency depends on sunlight and materials.</li>
+      <li>Clean renewable energy source.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌬️ How Wind Turbines Work</h3>
+  <p>Harnessing wind to generate electricity.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Wind turns turbine blades.</li>
+      <li>Blades spin rotor connected to shaft.</li>
+      <li>Shaft drives generator.</li>
+      <li>Generator produces electricity.</li>
+      <li>Transformers adjust voltage for grid.</li>
+      <li>Wind farms supply communities.</li>
+      <li>Renewable and sustainable energy.</li>
+    </ul>
+  </details>
+</article>
+<article>
+  <h3>🔥 How Volcanoes Erupt</h3>
+  <p>Molten rock bursting through Earth’s crust.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Magma builds in chambers.</li>
+      <li>Pressure increases over time.</li>
+      <li>Crust fractures release magma.</li>
+      <li>Lava flows onto surface.</li>
+      <li>Ash and gases expelled.</li>
+      <li>Eruptions reshape landscapes.</li>
+      <li>Can affect global climate.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌊 How Oceans Create Waves</h3>
+  <p>Movement of water driven by wind and tides.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Wind transfers energy to water.</li>
+      <li>Surface tension forms ripples.</li>
+      <li>Ripples grow into waves.</li>
+      <li>Tides influence wave height.</li>
+      <li>Seafloor shapes wave behavior.</li>
+      <li>Waves break near shore.</li>
+      <li>Energy dissipates on beaches.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌌 How Stars Form</h3>
+  <p>Birth of stars from cosmic clouds.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Gas and dust gather in nebulae.</li>
+      <li>Gravity pulls matter together.</li>
+      <li>Core temperature rises.</li>
+      <li>Nuclear fusion ignites hydrogen.</li>
+      <li>Star begins shining.</li>
+      <li>Balance between gravity and fusion stabilizes star.</li>
+      <li>Lifecycle depends on mass.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🌙 How the Moon Affects Tides</h3>
+  <p>Gravitational pull shaping ocean movement.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Moon’s gravity pulls water toward it.</li>
+      <li>Creates high tide on near side.</li>
+      <li>Opposite side also experiences high tide.</li>
+      <li>Earth rotates through tidal bulges.</li>
+      <li>Sun’s gravity modifies tides.</li>
+      <li>Spring and neap tides vary strength.</li>
+      <li>Tides influence coastal ecosystems.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🛰️ How Satellites Work</h3>
+  <p>Orbiting devices for communication and observation.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Satellites launched into orbit.</li>
+      <li>Gravity keeps them circling Earth.</li>
+      <li>Transmit signals to ground stations.</li>
+      <li>Used for GPS, TV, and internet.</li>
+      <li>Weather satellites monitor climate.</li>
+      <li>Scientific satellites study space.</li>
+      <li>Orbits vary by purpose (LEO, GEO).</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧭 How Compasses Work</h3>
+  <p>Navigation using Earth’s magnetic field.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Compass needle is magnetized.</li>
+      <li>Aligns with Earth’s magnetic field.</li>
+      <li>Points toward magnetic north.</li>
+      <li>Used for navigation and orientation.</li>
+      <li>Magnetic declination adjusts for true north.</li>
+      <li>Reliable without electricity.</li>
+      <li>Essential for explorers and hikers.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🎶 How Music is Made</h3>
+  <p>Combining sound into art.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Musicians create melodies and rhythms.</li>
+      <li>Instruments produce vibrations.</li>
+      <li>Sound waves travel through air.</li>
+      <li>Recording captures performances.</li>
+      <li>Mixing balances tracks.</li>
+      <li>Mastering polishes final sound.</li>
+      <li>Shared through concerts and media.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📚 How Books are Made</h3>
+  <p>From writing to printing.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Authors write manuscripts.</li>
+      <li>Editors refine content.</li>
+      <li>Designers format pages.</li>
+      <li>Printers produce physical copies.</li>
+      <li>Publishers distribute to stores.</li>
+      <li>E‑books created for digital reading.</li>
+      <li>Books preserve knowledge and stories.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🎥 How Movies are Made</h3>
+  <p>Storytelling through film.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Scripts outline story.</li>
+      <li>Directors plan shots.</li>
+      <li>Actors perform roles.</li>
+      <li>Cameras capture footage.</li>
+      <li>Editors assemble scenes.</li>
+      <li>Sound and visual effects added.</li>
+      <li>Final cut released to audiences.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>⚡ How Electricity Works</h3>
+  <p>The flow of energy that powers our world.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Electrons move through conductive materials like copper wires.</li>
+      <li>Voltage provides the push that drives electron flow.</li>
+      <li>Current measures how many electrons pass per second.</li>
+      <li>Generators convert mechanical energy into electrical energy.</li>
+      <li>Circuits control and direct electricity safely.</li>
+      <li>Transformers adjust voltage for transmission and use.</li>
+      <li>Electricity powers lights, appliances, and modern technology.</li>
+    </ul>
+  </details>
+</article>
+<article>
+  <h3>🧵 How Clothes are Made</h3>
+  <p>From fibers to finished garments.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Natural or synthetic fibers are collected.</li>
+      <li>Fibers spun into yarn.</li>
+      <li>Yarn woven or knitted into fabric.</li>
+      <li>Fabric dyed and finished.</li>
+      <li>Patterns cut from fabric.</li>
+      <li>Pieces sewn together into garments.</li>
+      <li>Quality checks before distribution.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🚂 How Trains Work</h3>
+  <p>Transporting goods and people on rails.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Locomotives generate power via diesel or electricity.</li>
+      <li>Power turns wheels on steel rails.</li>
+      <li>Low friction allows heavy loads.</li>
+      <li>Signals control train movements.</li>
+      <li>Stations manage boarding and cargo.</li>
+      <li>Modern trains use computer systems.</li>
+      <li>High‑speed trains reduce travel time.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>✈️ How Airplanes Fly</h3>
+  <p>Lift, thrust, drag, and weight in balance.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Engines provide thrust forward.</li>
+      <li>Wings generate lift by air pressure differences.</li>
+      <li>Drag resists forward motion.</li>
+      <li>Weight pulls plane downward.</li>
+      <li>Pilots adjust controls for stability.</li>
+      <li>Navigation systems guide routes.</li>
+      <li>Air traffic control ensures safety.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🚀 How Rockets Launch</h3>
+  <p>Escaping Earth’s gravity.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Fuel combusts in engines.</li>
+      <li>Exhaust gases expelled downward.</li>
+      <li>Newton’s third law pushes rocket upward.</li>
+      <li>Stages drop off to reduce weight.</li>
+      <li>Guidance systems steer trajectory.</li>
+      <li>Payload carried into orbit.</li>
+      <li>Heat shields protect during re‑entry.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🖊️ How Pens Work</h3>
+  <p>Delivering ink to paper.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Ink stored in reservoir.</li>
+      <li>Gravity or pressure moves ink to tip.</li>
+      <li>Ballpoint pens use rolling ball.</li>
+      <li>Fountain pens use capillary action.</li>
+      <li>Gel pens use thicker pigments.</li>
+      <li>Nib or tip spreads ink evenly.</li>
+      <li>Different designs suit writing styles.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📺 How Televisions Work</h3>
+  <p>Turning signals into pictures and sound.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Broadcast signals received by antenna or cable.</li>
+      <li>Signals decoded into audio and video.</li>
+      <li>Screen displays moving images.</li>
+      <li>Speakers output synchronized sound.</li>
+      <li>Modern TVs use LCD, LED, or OLED panels.</li>
+      <li>Remote controls send infrared commands.</li>
+      <li>Smart TVs connect to internet services.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📻 How Radios Work</h3>
+  <p>Transmitting and receiving sound waves.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Stations broadcast electromagnetic waves.</li>
+      <li>Radio antennas receive signals.</li>
+      <li>Tuner selects frequency.</li>
+      <li>Demodulator extracts audio.</li>
+      <li>Amplifier boosts sound.</li>
+      <li>Speakers play music or speech.</li>
+      <li>FM and AM use different modulation methods.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>💻 How Computers Work</h3>
+  <p>Processing information electronically.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>CPU executes instructions.</li>
+      <li>RAM stores temporary data.</li>
+      <li>Storage keeps files long‑term.</li>
+      <li>Input devices send commands.</li>
+      <li>Output devices display results.</li>
+      <li>Operating system manages resources.</li>
+      <li>Networks connect computers together.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧮 How Calculators Work</h3>
+  <p>Performing math quickly.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Keypad inputs numbers and operations.</li>
+      <li>Processor interprets instructions.</li>
+      <li>Binary logic performs calculations.</li>
+      <li>Results stored in registers.</li>
+      <li>Display shows output.</li>
+      <li>Power from battery or solar cell.</li>
+      <li>Scientific calculators handle advanced functions.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>📷 How Cameras Work</h3>
+  <p>Capturing light into images.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Lens focuses light onto sensor or film.</li>
+      <li>Aperture controls light amount.</li>
+      <li>Shutter determines exposure time.</li>
+      <li>Sensor converts light to electrical signals.</li>
+      <li>Processor creates digital image.</li>
+      <li>Film cameras chemically develop photos.</li>
+      <li>Settings adjust focus and depth.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🎨 How Paint Works</h3>
+  <p>Coloring surfaces with pigments.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Paint contains pigments, binders, and solvents.</li>
+      <li>Pigments provide color.</li>
+      <li>Binders hold pigments together.</li>
+      <li>Solvents adjust viscosity.</li>
+      <li>Applied with brushes, rollers, or sprays.</li>
+      <li>Dries to form protective coating.</li>
+      <li>Different types for wood, metal, or walls.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🧂 How Salt Preserves Food</h3>
+  <p>Ancient method of preservation.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Salt draws water out of food.</li>
+      <li>Creates environment hostile to bacteria.</li>
+      <li>Used in curing meats and fish.</li>
+      <li>Enhances flavor while preserving.</li>
+      <li>Brining keeps food moist.</li>
+      <li>Pickling combines salt with acids.</li>
+      <li>Still used in modern food industry.</li>
+    </ul>
+  </details>
+</article>
+<article>
+  <h3>🌱 How Plants Grow</h3>
+  <p>From seed to full life cycle.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Seeds absorb water and swell.</li>
+      <li>Roots emerge to anchor and absorb nutrients.</li>
+      <li>Stem pushes upward toward light.</li>
+      <li>Leaves unfold for photosynthesis.</li>
+      <li>Chlorophyll captures sunlight energy.</li>
+      <li>Plants produce flowers for reproduction.</li>
+      <li>Cycle continues with new seeds.</li>
+    </ul>
+  </details>
+</article>
+
+<article>
+  <h3>🛰️ How Space Stations Work</h3>
+  <p>Living and working in orbit.</p>
+  <details><summary>Read more →</summary>
+    <ul>
+      <li>Modules launched and assembled in space.</li>
+      <li>Solar panels provide electricity.</li>
+      <li>Life support systems recycle air and water.</li>
+      <li>Microgravity allows unique experiments.</li>
+      <li>Docking ports connect visiting spacecraft.</li>
+      <li>Communication systems link to Earth.</li>
+      <li>Astronauts maintain and upgrade equipment.</li>
+    </ul>
+  </details>
+</article>
+
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Velora</h2>
+      <p>Velora is your hub for practical knowledge. We break down everyday processes into easy steps so you can learn quickly and confidently.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Have a topic you want explained? Send your ideas and we’ll add them to the list.</p>
+      <details><summary>How to reach us</summary>
+        <ul><li>Email: IdeasVelora@gmail.com</li><li>Social: F / T / I</li></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>© 2025 Velora — Learn how things work.</footer>
+
+  <!-- Bottom message -->
+  <div id="bottom-message">
+    Your destination is here, subscribe to get emails when more stuff is added!
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scroll-top-btn">↑</button>
+
+  <script>
+    const bottomMsg = document.getElementById('bottom-message');
+    const topBtn = document.getElementById('scroll-top-btn');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollTop + windowHeight >= docHeight - 5) {
+        bottomMsg.style.display = 'block';
+        topBtn.style.display = 'block';
+      } else {
+        bottomMsg.style.display = 'none';
+        topBtn.style.display = 'none';
+      }
+    });
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
+
+
+<style>
+  /* Transparent animated gradient overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(
+      270deg,
+      rgba(79,56,215,0.15),
+      rgba(124,92,255,0.15),
+      rgba(166,120,255,0.15)
+    );
+    background-size: 600% 600%;
+    animation: gradientShift 20s ease infinite;
+    pointer-events: none;
+    z-index: 0; /* sits behind content */
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Subtle transparent particle effect */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: twinkle 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+  }
+</style>
+
+<style>
+  /* Transparent particle overlay with slow movement */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 1.5px, transparent 1px);
+    background-size: 35px 35px;
+    animation: drift 25s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-40px); }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+ 
+<style>
+  /* Fullscreen canvas for stickman animation, behind everything */
+  #stickman-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* canvas itself ignores clicks */
+    z-index: -1; /* sits behind all content visually */
+  }
+</style>
+
+<canvas id="stickman-canvas"></canvas>
+
+<script>
+(function() {
+  const canvas = document.getElementById('stickman-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Runner state
+  const runner = {
+    x: -50,
+    y: canvas.height - 120,
+    vx: 3,
+    dir: 1,          // 1 = right, -1 = left
+    phase: 0,
+    active: true,
+    flying: false,
+    vy: 0            // vertical velocity (for jumps when running)
+  };
+
+  let respawnTimer = 0;
+  const trail = [];
+
+  // Preload sounds
+  const popSound = new Audio("https://actions.google.com/sounds/v1/cartoon/pop.ogg");
+  const whooshSound = new Audio("https://actions.google.com/sounds/v1/cartoon/whistle_twirl.ogg");
+  popSound.preload = "auto";
+  whooshSound.preload = "auto";
+
+  // Draw stickman (simple bones)
+  function drawStickman(x, y, phase, dir, flying) {
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'white';
+    ctx.lineCap = 'round';
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(x, y - 30, 8, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Body
+    ctx.beginPath();
+    ctx.moveTo(x, y - 30);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    // Arms (swing)
+    const swing = Math.sin(phase) * 10;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 25);
+    ctx.lineTo(x + swing * dir, y - 10);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x, y - 25);
+    ctx.lineTo(x - swing * dir, y - 10);
+    ctx.stroke();
+
+    // Legs (swing)
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + swing * dir, y + 20);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - swing * dir, y + 20);
+    ctx.stroke();
+
+    // Wings when flying
+    if (flying) {
+      ctx.strokeStyle = 'rgba(124,92,255,0.7)';
+      ctx.beginPath();
+      ctx.moveTo(x, y - 25);
+      ctx.quadraticCurveTo(x - 30 * dir, y - 60, x - 10 * dir, y - 10);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x, y - 25);
+      ctx.quadraticCurveTo(x + 30 * dir, y - 60, x + 10 * dir, y - 10);
+      ctx.stroke();
+    }
+  }
+
+  function update() {
+    if (runner.active) {
+      runner.phase += 0.2;
+      runner.x += runner.vx * runner.dir;
+
+      if (runner.flying) {
+        // gentle bob while flying
+        runner.y += Math.sin(runner.phase / 5) * 1.5;
+        // glowing trail
+        trail.push({ x: runner.x, y: runner.y - 20, alpha: 1.0, r: 6 });
+      } else {
+        // gravity + jump physics
+        runner.vy += 0.3;
+        runner.y += runner.vy;
+        const groundY = canvas.height - 120;
+        if (runner.y > groundY) {
+          runner.y = groundY;
+          runner.vy = 0;
+        }
+      }
+
+      // Exit screen → deactivate and start respawn timer
+      if (runner.dir === 1 && runner.x > canvas.width + 60) {
+        runner.active = false;
+        respawnTimer = Math.floor(Math.random() * 180) + 120; // 2–5s
+      } else if (runner.dir === -1 && runner.x < -60) {
+        runner.active = false;
+        respawnTimer = Math.floor(Math.random() * 180) + 120; // 2–5s
+      }
+    } else {
+      // countdown then respawn from opposite side
+      if (respawnTimer > 0) {
+        respawnTimer--;
+      } else {
+        runner.dir *= -1;
+        runner.x = runner.dir === 1 ? -60 : canvas.width + 60;
+        runner.flying = Math.random() < 0.5;
+        runner.y = runner.flying ? canvas.height * 0.45 : canvas.height - 120;
+        runner.vy = 0;
+        runner.phase = 0;
+        runner.active = true;
+      }
+    }
+
+    // Trail fade
+    for (let i = 0; i < trail.length; i++) {
+      trail[i].alpha -= 0.02;
+      trail[i].r *= 0.985;
+    }
+    for (let i = trail.length - 1; i >= 0; i--) {
+      if (trail[i].alpha <= 0.01) trail.splice(i, 1);
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw glowing trail
+    for (let p of trail) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(124,92,255,${p.alpha})`;
+      ctx.fill();
+    }
+
+    // Draw stickman
+    if (runner.active) {
+      drawStickman(runner.x, runner.y, runner.phase, runner.dir, runner.flying);
+    }
+  }
+
+  function loop() {
+    update();
+    render();
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // Click anywhere → if near stickman, react (works even though canvas is behind content)
+  document.addEventListener('click', (e) => {
+    const mx = e.clientX;
+    const my = e.clientY;
+
+    // "Hit box" around stickman hips position
+    const nearX = Math.abs(mx - runner.x) < 30;
+    const nearY = Math.abs(my - runner.y) < 60;
+
+    if (runner.active && nearX && nearY) {
+      if (runner.flying) {
+        // Burst + whoosh
+        whooshSound.currentTime = 0;
+        whooshSound.play().catch(() => {});
+        for (let i = 0; i < 12; i++) {
+          trail.push({
+            x: runner.x + (Math.random() * 24 - 12),
+            y: runner.y - 20 + (Math.random() * 24 - 12),
+            alpha: 1.0,
+            r: 7
+          });
+        }
+      } else {
+        // Jump + pop
+        popSound.currentTime = 0;
+        popSound.play().catch(() => {});
+        if (runner.vy === 0) {
+          runner.vy = -8;
+        }
+      }
+    }
+  });
+})();
+</script>
+
